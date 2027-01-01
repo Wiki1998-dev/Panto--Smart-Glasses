@@ -1,0 +1,6 @@
+Optical interface checklist | Panto E1
+
+Request a green Mini III binocular evaluation pair and price the Mini II alternative. Identify left and right engines, matching waveguides, control boards, lead time and minimum order. Confirm whether each kit includes both eyes.
+Check embedded API access, retained image support, QSPI updates, video timing, frame sync and recovery.
+Obtain the controlled schematic, pin numbering, supply limits, startup sequence, peak and idle loads, connector drawings and sample host code.
+Request STEP geometry, cut zone, installed mass, optical efficiency, IPD range, eyebox, eye relief, prescription constraints, alignment tolerance, thermal and optical safety documentation.

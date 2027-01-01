@@ -1,0 +1,4 @@
+Energy storage checklist | Panto E1
+
+Investigate maximum finished pack dimensions of 38 × 7 × 4 mm per side including protection, terminations, insulation and expansion space. Compare achievable energy with the provisional 80 mAh at 3.7 V per side.
+Require mass, tolerances, approved clearances, temperature monitoring, charge profile, protection thresholds, rated pulse loads and test documents. Confirm power management for separate compartments after measuring real loads.
