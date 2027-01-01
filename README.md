@@ -1,14 +1,31 @@
-![Panto • Camera-free AI glasses • E1 engineering study](assets/panto.svg)
+<h1 align="center">Panto</h1>
+<p align="center"><strong>Camera-free smart glasses</strong> &nbsp; · &nbsp; Matte black &nbsp; · &nbsp; E1 design concept</p>
 
-# Panto | Smart glasses
+![Panto in matte black with clear round lenses and slim tapered temples against a pearl grey background](assets/studio-hero.png)
 
-**Project owner and maintainer** [@Wiki1998-dev](https://github.com/Wiki1998-dev) · [Engineering report](engineering/E1_Report.pdf) · [Design gallery](docs/gallery.md) · [Caption demo](engineering/E0_bench/START_HERE.md) · [CAD history](archive/README.md)
+<p align="center">
+  <a href="docs/gallery.md"><strong>Studio gallery</strong></a> &nbsp; · &nbsp;
+  <a href="engineering/E0_bench/START_HERE.md">Caption demo</a> &nbsp; · &nbsp;
+  <a href="engineering/E1_Report.pdf">Engineering report</a> &nbsp; · &nbsp;
+  <a href="archive/README.md">CAD history</a>
+</p>
 
-Panto explores how to put a short line of text in both eyes while keeping the silhouette of everyday glasses. The design pairs a slim matte-black frame with green waveguide displays, open-ear stereo audio and two microphones. A paired phone handles speech, translation and AI features. The current design has no camera.
+## A caption in your line of sight
 
-![Inside the matte-black Panto concept with electronics along both slim temples](assets/cutaway.png)
+Panto explores how to put a short line of text in both eyes while keeping the silhouette of everyday glasses. The design pairs two miniature projectors and clear waveguides with open-ear stereo audio and two microphones. A paired phone would handle speech, translation and AI features.
 
-*Concept render. The component positions illustrate the design intent. The hardware has yet to be assembled.*
+![Studio portrait showing the proposed Panto frame and slender temple on a face](assets/studio-portrait.png)
+
+## Matte black, up close
+
+A narrow champagne-toned band marks each hinge. The slim black bridge leaves room for adjustable clear nose pads. The front stays free of cameras.
+
+<p align="center">
+  <img src="assets/studio-hinge.png" width="49%" alt="Matte texture and brushed champagne-toned band at the hinge">
+  <img src="assets/studio-bridge.png" width="49%" alt="Slim arched bridge with clear adjustable nose pads">
+</p>
+
+*AI-generated studio concepts. Fit and materials remain open. Project owner and maintainer [@Wiki1998-dev](https://github.com/Wiki1998-dev).*
 
 > [!IMPORTANT]
 > **E1 · Feasibility study.** The offline caption demo works with sample text. Physical displays, Bluetooth audio, batteries and the assembled frame still need bench testing. No revision is cleared for fabrication, charging or wear.
@@ -22,6 +39,10 @@ Panto explores how to put a short line of text in both eyes while keeping the si
 The preview runs offline. The [optional Bluetooth test](engineering/E0_bench/START_HERE.md) uses an ESP32-S3 to echo synthetic text. It cannot verify display alignment or audio.
 
 ## What fits inside the frame?
+
+![Concept cutaway showing proposed electronics along the inside of both temples](assets/cutaway.png)
+
+*The cutaway illustrates proposed component locations. The hardware has yet to be assembled.*
 
 ![Dimensioned conceptual temple section with microphone, electronics, battery, audio and antenna zones](assets/temple.svg)
 
@@ -72,3 +93,5 @@ The checks exercise the simulated receiver, preview logic, energy model and arch
 - [Ownership](OWNERSHIP.md) identifies the project account and explains reuse.
 
 **Next milestone · E2** — Demonstrate music and call switching while delivering numbered captions. Confirm the optical interface before committing to a custom PCB.
+
+[![Panto viewed straight on in a dark teal studio. Open the full gallery.](assets/studio-nocturne.png)](docs/gallery.md)
