@@ -1,6 +1,33 @@
-# Design gallery
+# Panto / Studio collection
 
-[Project home](../README.md) · [Engineering archive](../archive/README.md)
+[Project home](../README.md) · [Design evolution](#design-evolution) · [Engineering archive](../archive/README.md)
+
+![Front view of the Panto concept with a fine silver highlight along the brow against a deep teal background](../assets/studio-nocturne.png)
+
+**Matte black** &nbsp; / &nbsp; Clear lenses &nbsp; / &nbsp; Camera-free
+
+The rounded lower rims meet a flatter brow and a slender, arched bridge. A narrow brushed band marks the transition from the front to each temple.
+
+![Three-quarter view of the open frame in soft daylight](../assets/studio-hero.png)
+
+## The details
+
+<p align="center">
+  <img src="../assets/studio-hinge.png" width="49%" alt="Close view of the champagne-toned band and matte black hinge">
+  <img src="../assets/studio-bridge.png" width="49%" alt="Clear nose pads on dark metal loops beneath the bridge">
+</p>
+
+[Hinge detail](../assets/studio-hinge.png) · [Bridge detail](../assets/studio-bridge.png)
+
+## On the face
+
+![Portrait showing the proportions of the round frame and the line of the temple above the ear](../assets/studio-portrait.png)
+
+*All five studio images are AI-generated illustrations of the E1 design direction. The portrait shows intended proportions. Physical fit, hardware packaging and finishes still need testing.*
+
+---
+
+# Design evolution
 
 ## 01 / Selecting a silhouette
 
