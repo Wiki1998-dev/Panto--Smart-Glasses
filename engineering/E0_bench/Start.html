@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Panto / E0 · Caption bench</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f1;color:#173132;font:16px/1.5 system-ui,sans-serif}main{width:min(1040px,94%);margin:auto;padding:24px 0 44px}header,.row,.tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{padding:0 0 18px;border-bottom:1px solid #becac5}b,label,summary{font-weight:650}header b{font-size:20px;letter-spacing:-.5px}small,.tag{font:600 11px/1.4 monospace;text-transform:uppercase;letter-spacing:1.1px}.tag{color:#076657;background:#ddede5;padding:7px 12px;border-radius:18px}h1{margin:24px 0 5px;letter-spacing:-1.2px;font-size:clamp(27px,4vw,40px);line-height:1.15}p{margin:5px 0 15px;color:#486260;font-size:14px}button,select,input{font:inherit;border:1px solid #c4d2cd;background:white;color:inherit;padding:9px 14px;border-radius:9px}button,select,summary{cursor:pointer}button:hover{border-color:#087a66}button:disabled{opacity:.45;cursor:default}button.primary{background:#086452;color:#fff;border-color:#086452}select,button{font-size:14px;font-weight:600}.deck{background:#132927;border-radius:17px;color:white;padding:18px;margin:18px 0}.eyes{display:grid;grid-template-columns:1fr 1fr;gap:14px}.eye{min-width:0}canvas{width:100%;display:block;background:#071412;border:1px solid #385450;border-radius:9px}.eye small{display:block;color:#a4bfb4;margin-bottom:9px}.deck p{color:#c9ded5;margin:11px 0 0;font-size:12px}.pane,details{background:white;border:1px solid #d8e1dc;border-radius:15px;padding:17px 20px;margin-top:12px}.tools{justify-content:flex-start;gap:7px}.tools button{background:#f0f5f2;border:0;font-size:13px;padding:8px 13px}input{flex:1;min-width:160px;font:17px monospace}.row{margin:8px 0}#state{font-size:14px;font-weight:600;color:#076651;margin:9px 0 0}#state.err{color:#a43b21}summary{font-size:16px}li{margin:8px 0;font-size:14px}a{color:#016958}code{font-size:13px;overflow-wrap:anywhere}footer{margin-top:20px;font-size:12px;color:#54716a}@media(max-width:600px){.deck,.pane,details{padding:12px}.eyes{gap:6px}.row{gap:7px}input{width:100%;flex-basis:100%}button,select{padding:10px}.eye small{font-size:10px}main{padding-top:14px}}
+</style>
+<main>
+<header><b>Panto &nbsp; / &nbsp; E0</b><span class="tag" id="badge">Local preview</span></header>
+<h1>Two-eye caption bench</h1>
+<p>Try a short message on both displays. No glasses, account or internet connection required.</p>
+<div class="row"><label for="model">Display format</label><select id="model"><option value="3">Mini III · 500 × 380</option><option value="2">Mini II · 640 × 480</option></select></div>
+<section class="deck"><div class="eyes"><div class="eye"><small>Left · preview</small><canvas id="left" width="500" height="380"></canvas></div><div class="eye"><small>Right · preview</small><canvas id="right" width="500" height="380"></canvas></div></div><p>Flat pixel previews only. Actual size, focus, alignment and brightness require matched optical hardware.</p></section>
+<section class="pane"><div class="row"><label for="msg">Test caption</label><small id="length">11 / 19</small></div>
+<div class="row"><input id="msg" maxlength="19" value="HELLO PANTO" autocomplete="off" spellcheck="false"><button class="primary" id="preview">Preview</button><button id="reset">Clear</button><button id="save">Save PNG</button></div>
+<div class="tools"><button data-text="HELLO PANTO">Start</button><button data-text="Call from Alex">Call</button><button data-text="Music paused">Music</button><button data-text="Train in 5 min">Notification</button><button data-text="It means welcome">AI sample</button><button data-text="Good morning">Caption</button></div>
+<p id="state" role="status"></p></section>
+<details><summary>Optional · Send text to a USB-powered test board</summary>
+<p>Run the supplied MicroPython receiver first. Use only synthetic text on this unauthenticated lab connection. No audio, projector commands or personal notifications are transmitted.</p>
+<div class="tools"><button id="connect">Connect to Panto-E0</button><button disabled id="send">Send and check</button><button disabled id="dis">Disconnect</button></div>
+<p id="radio" role="status"></p>
+<p>If Web Bluetooth is unavailable, use the nRF Connect steps in START_HERE.md. A board echo confirms only that the test text was stored in memory.</p></details>
+<details><summary>What to test next</summary><ol>
+<li>Switch between both formats and save a PNG. Compare the visible text at native pixel size. The image is for review or an approved test tool.</li>
+<li>Use a Bluetooth headset with the paired phone. Check music, answer a call, then test the microphone with a voice assistant after the call ends. Record the route used for each test.</li>
+<li>Ask JBD for the optical module kit and left/right drawings using ../Requests/JBD_request.txt. Avoid choosing a production controller until the display interface is known.</li></ol></details>
+<footer>Camera-free · synthetic examples · offline by default · no external libraries</footer></main>
+<script>
+const $=id=>document.getElementById(id);
+const svc='5c8d1020-3453-4c52-b813-a927a5210bc1',rxid=svc.replace('1020','1021'),txid=svc.replace('1020','1022');
+let dev,rx,tx,last='';
+const allowed=t=>t.length>0&&t.length<=19&&t.trim().length>0&&!/[^ -~]/.test(t);
+function status(s,err=false){$('state').className=err?'err':'';$('state').textContent=s}
+function counter(){$('length').textContent=$('msg').value.length+' / 19'}
+function paint(t){
+ const a=$('left'),b=$('right'),large=$('model').value==='2';
+ a.width=b.width=large?640:500;a.height=b.height=large?480:380;
+ let ctx=a.getContext('2d');ctx.fillStyle='#000';ctx.fillRect(0,0,a.width,a.height);
+ ctx.fillStyle='#66ff8b';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='bold 34px monospace';
+ ctx.fillText(t,a.width/2,a.height*.62,a.width*.9);
+ b.getContext('2d').drawImage(a,0,0);last=t;$('save').disabled=!t;
+}
+function preview(){
+ counter();let t=$('msg').value;
+ if(!allowed(t)){paint('');status('Enter 1–19 printable ASCII characters. Use sample data only.',true);return false}
+ paint(t);status('Both previews updated locally.');return true;
+}
+$('preview').onclick=preview;$('msg').oninput=()=>{counter();status('Select Preview to update both displays.')};
+$('msg').onkeydown=e=>{if(e.key==='Enter')preview()};
+$('model').onchange=()=>paint(last);
+$('reset').onclick=()=>{$('msg').value='';counter();paint('');status('Local preview cleared. The bench board clears after 10 seconds.')};
+document.querySelectorAll('[data-text]').forEach(b=>b.onclick=()=>{$('msg').value=b.dataset.text;preview()});
+$('save').onclick=()=>{if(!last)return;let link=document.createElement('a');link.download='Panto-'+$('left').width+'.png';link.href=$('left').toDataURL('image/png');link.click()};
+function radio(s){$('radio').textContent=s}
+const canBLE=!!navigator.bluetooth&&window.isSecureContext;
+function sync(){const ok=!!(dev&&dev.gatt.connected&&rx&&tx);$('connect').disabled=ok||!canBLE;$('send').disabled=$('dis').disabled=!ok;$('badge').textContent=ok?'Board linked':'Local preview'}
+function clearBoard(){rx=tx=dev=null;sync();radio('Board disconnected.')}
+$('connect').onclick=async()=>{
+ $('connect').disabled=true;
+ try{
+  dev=await navigator.bluetooth.requestDevice({filters:[{name:'Panto-E0'}],optionalServices:[svc]});
+  const chosen=dev;chosen.addEventListener('gattserverdisconnected',()=>{if(dev===chosen)clearBoard()});
+  const server=await chosen.gatt.connect(),g=await server.getPrimaryService(svc);
+  rx=await g.getCharacteristic(rxid);tx=await g.getCharacteristic(txid);radio('Ready. Select Send and check for an echo test.');
+ }catch(e){if(dev&&dev.gatt.connected)dev.gatt.disconnect();clearBoard();radio('Connection unavailable. '+e.message)}finally{sync()}
+};
+$('dis').onclick=()=>{if(dev)dev.gatt.disconnect();clearBoard()};
+$('send').onclick=async()=>{
+ if(!preview()||!rx||!tx)return;
+ const t=last;$('send').disabled=true;radio('Checking the board…');
+ try{
+  await rx.writeValueWithResponse(new TextEncoder().encode(t));
+  let value='';
+  for(let i=0;i<5;i++){await new Promise(resolve=>setTimeout(resolve,100));value=new TextDecoder().decode(await tx.readValue());if(value==='+'+t)break}
+  radio(value==='+'+t?'Board echo matches “'+t+'”. Use a different message for each test.':'No matching echo. Check the receiver and retry.');
+ }catch(e){radio('Test failed. '+e.message)}finally{sync()}
+};
+sync();radio(canBLE?'Connect only to your own test board.':'Web Bluetooth is unavailable here. The offline preview still works.');preview();
+</script></html>
