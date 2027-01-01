@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="410" viewBox="0 0 1280 410" role="img" aria-labelledby="name">
+<title id="name">Side view of the 106 mm test section and end view of the 9 by 6 mm opening study</title>
+<rect width="1280" height="410" rx="18" fill="#f3f2ea"/>
+<g font-family="Arial,Helvetica,sans-serif" fill="#152e30">
+<text x="50" y="60" font-size="26" font-weight="700">Inside one temple</text>
+<text x="1227" y="59" font-size="18" text-anchor="end" letter-spacing="2">E1  /  CLEARANCE STUDY</text>
+<path stroke="#b6c6bd" d="M50 85H1230"/>
+<text x="55" y="137" font-size="19">Front</text><text x="903" y="137" font-size="19" text-anchor="end">Rear</text>
+<g transform="translate(55 155) scale(8)">
+<rect width="106" height="9" fill="#153738"/><rect y=".6" width="106" height="7.8" fill="#fff"/>
+<rect x="1" y="2.5" width="5" height="4" fill="#a96c23"/>
+<rect x="8" y="1" width="31" height="7" fill="#15786d"/>
+<rect x="41" y="1" width="38" height="7" fill="#466882"/>
+<rect x="82" y="1.5" width="12" height="6" fill="#a84a29"/>
+<rect x="97" y=".6" width="8" height="7.8" fill="#6d607b"/>
+</g>
+<g font-size="19" text-anchor="middle" fill="#fff" font-weight="700">
+<text x="83" y="198">M</text><text x="243" y="198">Electronics</text><text x="535" y="198">Battery space</text><text x="759" y="198">Audio</text><text x="863" y="198">RF</text>
+</g>
+<path stroke="#41645f" d="M55 250v20m0-10h848m0-10v20M963 111v214"/>
+<rect x="426" y="245" width="106" height="27" fill="#f3f2ea"/>
+<text x="479" y="267" text-anchor="middle" font-size="20">106 mm</text>
+<text x="55" y="314" font-size="19">M   Microphone</text><text x="253" y="314" font-size="19">RF   Antenna clearance</text>
+<g transform="translate(1046 121) scale(16)"><rect width="6" height="9" fill="#153738"/><rect x=".6" y=".6" width="4.8" height="7.8" fill="#d5e7db"/></g>
+<g text-anchor="middle" font-size="19"><text x="1190" y="200">9 mm</text><text x="1094" y="297">6 mm</text></g>
+<text x="55" y="375" fill="#50635e" font-size="20">Reserved volumes only. The end view is enlarged. Wall thickness is assumed to be 0.6 mm.</text>
+</g></svg>
