@@ -1,0 +1,12 @@
+test_both (__main__.Lab.test_both) ... ok
+test_reconnect (__main__.Lab.test_reconnect) ... ok
+test_reject (__main__.Lab.test_reject) ... ok
+test_setup (__main__.Lab.test_setup) ... ok
+test_timeout_and_wrap (__main__.Lab.test_timeout_and_wrap) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+OK
+PASS 6 caption samples, both display sizes, PNG action, clear, input limits, UUIDs, mocked send + readback, disconnect.
+Node simulation only. Browser rendering, actual PNG pixels and Bluetooth hardware remain untested.
