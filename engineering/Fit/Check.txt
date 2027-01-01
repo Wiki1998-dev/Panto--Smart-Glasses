@@ -1,0 +1,2 @@
+PASS | STEP imported with 6 valid solids, 15 non-overlapping solid pairs, volume preserved.
+Limit | Rectangular reservations only. No verification of assembly clearance, actual hardware or arm length.

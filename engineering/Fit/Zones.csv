@@ -1,0 +1,6 @@
+reservation only,start X,length X,height Y,depth Z,total height margin,total depth margin
+Front_mic_zone,1,5,4,2,3.8,2.8
+Electronics_zone,8,31,7,3.8,0.8,1.0
+Cell_reservation,41,38,7,4,0.8,0.8
+Speaker_allowance,82,12,6,3,1.8,1.8
+RF_keep_clear,97,8,7.8,4.8,0.0,0.0
