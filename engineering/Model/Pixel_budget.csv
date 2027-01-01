@@ -1,0 +1,10 @@
+illustration only,width,height,bits per pixel,frames per second,bytes per eye tightly packed,two independent eyes Mbit/s before overhead
+Mini III,500,380,1,30,23750,11.4
+Mini III,500,380,8,30,190000,91.2
+Mini III,500,380,10,30,237500,114.0
+Mini II,640,480,1,30,38400,18.432
+Mini II,640,480,8,30,307200,147.456
+Mini II,640,480,10,30,384000,184.32
+Retained window,128,32,1,10,512,0.08192
+Retained window,128,32,8,10,4096,0.65536
+Retained window,128,32,10,10,5120,0.8192

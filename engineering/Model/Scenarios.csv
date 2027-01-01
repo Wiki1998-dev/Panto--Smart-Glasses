@@ -1,0 +1,13 @@
+Engine,Exclusive mode,min per hour,radio proxy,radio mW,display duty,display input mW,other mW,added audio mW,total mW,usable mWh,hours if sustained,mWh per hour contribution
+Mini III,Connected idle,35,idle,3.283,0,0.0,7,0,10.283,473.6,46.058,5.998
+Mini III,Captions,10,idle,3.283,1,75.0,55,0,133.283,473.6,3.553,22.214
+Mini III,Music,10,music,46.823,0,0.0,12,60,118.823,473.6,3.986,19.804
+Mini III,Voice + display,5,call,53.582,1,75.0,65,35,228.582,473.6,2.072,19.048
+Mini III,Music + display stress,0,music,46.823,1,75.0,55,150,326.823,473.6,1.449,0.0
+Mini III,Repeated hour,60,,,,,,,67.064,473.6,7.062,67.064
+Mini II,Connected idle,35,idle,3.283,0,0.0,7,0,10.283,473.6,46.058,5.998
+Mini II,Captions,10,idle,3.283,1,150.0,55,0,208.283,473.6,2.274,34.714
+Mini II,Music,10,music,46.823,0,0.0,12,60,118.823,473.6,3.986,19.804
+Mini II,Voice + display,5,call,53.582,1,150.0,65,35,303.582,473.6,1.56,25.298
+Mini II,Music + display stress,0,music,46.823,1,150.0,55,150,401.823,473.6,1.179,0.0
+Mini II,Repeated hour,60,,,,,,,85.814,473.6,5.519,85.814
